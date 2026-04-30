@@ -2,7 +2,6 @@
 session_start();
 require_once 'koneksi.php';
 
-// Ambil semua dokumen yang statusnya 'pending' (menunggu TTE Kades)
 $queryPending = "SELECT * FROM dokumen_pertanahan WHERE status = 'pending' ORDER BY id_dokumen DESC";
 $resultPending = $conn->query($queryPending);
 ?>
@@ -20,7 +19,6 @@ $resultPending = $conn->query($queryPending);
 
     <style>
         body { font-family: 'Poppins', sans-serif; background-color: #f4f6f9; }
-        
         .navbar-custom { background-color: #2c3e50; color: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
         .nav-link-custom { color: rgba(255, 255, 255, 0.7) !important; font-weight: 500; padding: 8px 15px !important; transition: all 0.3s ease; }
         .nav-link-custom:hover { color: white !important; }
@@ -31,16 +29,9 @@ $resultPending = $conn->query($queryPending);
         .badge-pending { background-color: #fff3cd; color: #856404; padding: 8px 12px; border-radius: 20px; font-weight: 500; }
 
         .modal-xl { max-width: 900px; }
-        .paper-preview {
-            background: white; padding: 30px 40px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            font-family: 'Times New Roman', Times, serif; font-size: 11pt; line-height: 1.5; color: #000;
-            border: 1px solid #ddd; margin: 0 auto;
-        }
+        .paper-preview { background: white; padding: 30px 40px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); font-family: 'Times New Roman', Times, serif; font-size: 11pt; line-height: 1.5; color: #000; border: 1px solid #ddd; margin: 0 auto; }
         
-        .qr-box {
-            width: 100px; height: 100px; border: 2px dashed #dc3545; margin: 10px auto;
-            display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: #dc3545; background: #fff; overflow: hidden;
-        }
+        .qr-box { width: 100px; height: 100px; border: 2px dashed #dc3545; margin: 10px auto; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: #dc3545; background: #fff; overflow: hidden; }
         .qr-box.signed { border: 2px solid #198754; }
     </style>
 </head>
@@ -49,23 +40,18 @@ $resultPending = $conn->query($queryPending);
     <nav class="navbar navbar-expand-lg navbar-custom py-3">
         <div class="container">
             <a class="navbar-brand text-white fw-bold d-flex align-items-center" href="dashboard_kades.php">
-                <i class=""></i> Portal Kepala Desa
+                <img src="assets/img/logo.png" alt="Logo Desa" style="width: 35px; height: auto;" class="me-2">
+                Portal Kepala Desa
             </a>
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
-                <i class="bi bi-list text-white fs-2"></i>
-            </button>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"><i class="bi bi-list text-white fs-2"></i></button>
             <div class="collapse navbar-collapse" id="navbarMenu">
                 <ul class="navbar-nav ms-lg-4 me-auto mb-2 mb-lg-0 mt-3 mt-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link nav-link-custom active" href="dashboard_kades.php"><i class=""></i> Dashboard Antrean</a>
-                    </li>
-                    <li class="nav-item ms-lg-2">
-                        <a class="nav-link nav-link-custom" href="manajemen_dokumen.php"><i class=""></i> Arsip Dokumen</a>
-                    </li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom active" href="dashboard_kades.php"><i class="bi bi-speedometer2 me-1"></i> Dashboard Antrean</a></li>
+                    <li class="nav-item ms-lg-2"><a class="nav-link nav-link-custom" href="manajemen_dokumen.php"><i class="bi bi-folder2-open me-1"></i> Arsip Dokumen</a></li>
                 </ul>
                 <div class="d-flex align-items-center mt-3 mt-lg-0">
                     <span class="text-white me-3 fw-medium"><i class="bi bi-person-circle me-1"></i> B A S I R, SE</span>
-                    <a href="login.php" class="btn btn-sm btn-outline-light" style="border-radius: 20px;"><i class=""></i> Logout</a>
+                    <a href="login.php" class="btn btn-sm btn-outline-light" style="border-radius: 20px;"><i class="bi bi-box-arrow-right me-1"></i> Logout</a>
                 </div>
             </div>
         </div>
@@ -107,12 +93,12 @@ $resultPending = $conn->query($queryPending);
                                             <small class="text-muted">Luas: <?= htmlspecialchars($row['luas_tanah']) ?> M2</small>
                                         </td>
                                         <td><?= date('d M Y', strtotime($row['tanggal_surat'])) ?></td>
-                                        <td><span class="badge-pending"><i class=""></i> Menunggu TTE</span></td>
+                                        <td><span class="badge-pending"><i class="bi bi-hourglass-split me-1"></i> Menunggu TTE</span></td>
                                         <td class="text-center">
                                             <button class="btn btn-primary btn-sm px-3" 
                                                     onclick='bukaModalDokumen(<?= htmlspecialchars(json_encode($row), ENT_QUOTES, 'UTF-8') ?>)' 
                                                     style="border-radius: 20px;">
-                                                <i class=""></i> Sahkan
+                                                <i class="bi bi-search me-1"></i> Periksa Dokumen
                                             </button>
                                         </td>
                                     </tr>
@@ -132,6 +118,7 @@ $resultPending = $conn->query($queryPending);
         </div>
     </div>
 
+    <!-- Modal Preview Dokumen Dinamis -->
     <div class="modal fade" id="modalDokumen" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
         <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content">
@@ -142,9 +129,10 @@ $resultPending = $conn->query($queryPending);
                 
                 <div class="modal-body bg-light">
                     <div class="alert alert-info border-0 shadow-sm mb-4">
-                        <i class="bi bi-info-circle-fill me-2"></i> Silakan periksa kembali data di bawah ini. Jika sudah benar, klik tombol <strong>"TTE Sekarang"</strong>.
+                        <i class="bi bi-info-circle-fill me-2"></i> Silakan periksa kembali data di bawah ini. Jika sudah benar klik <strong>"Sahkan"</strong>, jika data salah klik <strong>"Tolak (Surat Salah)"</strong>.
                     </div>
 
+                    <!-- Kertas Surat -->
                     <div class="paper-preview">
                         <div style="display: flex; align-items: center; justify-content: center; padding-bottom: 10px; border-bottom: 3px solid #000; margin-bottom: 20px;">
                             <div style="width: 15%; text-align: center;">
@@ -155,14 +143,11 @@ $resultPending = $conn->query($queryPending);
                                 <h3 style="margin:0; font-weight: bold;">KECAMATAN BONTOMARANNU</h3>
                                 <h3 style="margin:0; font-weight: bold;">DESA PAKATTO</h3>
                             </div>
-                            <div style="width: 15%;"></div> </div>
+                            <div style="width: 15%;"></div> <!-- Penyeimbang -->
+                        </div>
 
-                        <div style="text-align: center; font-weight: bold; text-decoration: underline; font-size: 14pt;" id="modalJenisSurat">
-                            SURAT KETERANGAN
-                        </div>
-                        <div style="text-align: center; margin-bottom: 20px;" id="modalNomorSurat">
-                            Nomor : -
-                        </div>
+                        <div style="text-align: center; font-weight: bold; text-decoration: underline; font-size: 14pt;" id="modalJenisSurat">SURAT KETERANGAN</div>
+                        <div style="text-align: center; margin-bottom: 20px;" id="modalNomorSurat">Nomor : -</div>
 
                         <p>Yang bertanda tangan di bawah ini Kepala Desa Pakatto Kecamatan Bontomarannu Kabupaten Gowa, menerangkan bahwa :</p>
                         
@@ -197,11 +182,9 @@ $resultPending = $conn->query($queryPending);
                                 <td>
                                     Mengetahui Oleh :<br>
                                     <b>Kepala Desa Pakatto</b>
-                                    
                                     <div id="qrContainer" class="qr-box text-center">
                                         <span id="qrText"><i class="bi bi-x-circle d-block fs-4 mb-1"></i>Belum Disahkan</span>
                                     </div>
-                                    
                                     <u><b>B A S I R, SE</b></u>
                                 </td>
                             </tr>
@@ -209,14 +192,22 @@ $resultPending = $conn->query($queryPending);
                     </div>
                 </div>
                 
-                <div class="modal-footer bg-white border-top">
-                    <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Tutup</button>
-                    <button type="button" class="btn btn-success px-4 fw-bold" id="btnSahkan" onclick="prosesKriptografi()">
-                        <i class=""></i> TTE Sekarang
-                    </button>
-                    <button type="button" class="btn btn-primary px-4 fw-bold d-none" id="btnCetak">
-                        <i class="bi bi-printer-fill me-2"></i> Cetak / Simpan PDF
-                    </button>
+                <div class="modal-footer bg-white border-top justify-content-between">
+                    <div>
+                        <!-- Tombol Tolak Baru -->
+                        <button type="button" class="btn btn-danger px-4 fw-bold" id="btnTolak" onclick="tolakDokumen()">
+                            <i class="bi bi-x-circle me-1"></i> Tolak (Surat Salah)
+                        </button>
+                    </div>
+                    <div>
+                        <button type="button" class="btn btn-secondary px-4 me-2" data-bs-dismiss="modal">Tutup</button>
+                        <button type="button" class="btn btn-success px-4 fw-bold" id="btnSahkan" onclick="prosesKriptografi()">
+                            <i class="bi bi-pen-fill me-1"></i> Sahkan & TTE Sekarang
+                        </button>
+                        <button type="button" class="btn btn-primary px-4 fw-bold d-none" id="btnCetak">
+                            <i class="bi bi-printer-fill me-1"></i> Cetak Dokumen
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -241,10 +232,8 @@ $resultPending = $conn->query($queryPending);
             document.getElementById('modalNomorSurat').innerText = "Nomor : " + data.nomor_surat;
             document.getElementById('modalNama').innerText = data.nama_pemilik;
             
-            // Format ulang tanggal lahir (YYYY-MM-DD ke DD-MM-YYYY)
             let dateLahirArr = data.tgl_lahir.split('-');
-            let formatTglLahir = dateLahirArr[2] + '-' + dateLahirArr[1] + '-' + dateLahirArr[0];
-            document.getElementById('modalTglLahir').innerText = data.tempat_lahir + ", " + formatTglLahir;
+            document.getElementById('modalTglLahir').innerText = data.tempat_lahir + ", " + dateLahirArr[2] + '-' + dateLahirArr[1] + '-' + dateLahirArr[0];
             
             document.getElementById('modalPekerjaan').innerText = data.pekerjaan;
             document.getElementById('modalAlamat').innerText = data.alamat;
@@ -259,90 +248,89 @@ $resultPending = $conn->query($queryPending);
             document.getElementById('modalSelatan').innerText = data.batas_selatan;
             document.getElementById('modalBarat').innerText = data.batas_barat;
             
-            // Format ulang tanggal surat 
             let dateSuratArr = data.tanggal_surat.split('-');
-            let formatTglSurat = dateSuratArr[2] + '-' + dateSuratArr[1] + '-' + dateSuratArr[0];
-            document.getElementById('modalTanggalSurat').innerText = formatTglSurat;
+            document.getElementById('modalTanggalSurat').innerText = dateSuratArr[2] + '-' + dateSuratArr[1] + '-' + dateSuratArr[0];
 
+            // Reset visibilitas tombol
             document.getElementById('btnSahkan').classList.remove('d-none');
+            document.getElementById('btnTolak').classList.remove('d-none');
             document.getElementById('btnCetak').classList.add('d-none');
             
             const qrContainer = document.getElementById('qrContainer');
             qrContainer.innerHTML = '<span id="qrText"><i class="bi bi-x-circle d-block fs-4 mb-1"></i>Belum Disahkan</span>';
-            qrContainer.classList.remove('signed');
-            qrContainer.classList.add('qr-box');
+            qrContainer.className = 'qr-box';
             qrContainer.style.border = "2px dashed #dc3545";
 
             modalDokumen.show();
         }
 
-        function prosesKriptografi() {
-            if (idDokumenAktif === 0) {
-                Swal.fire('Error', 'ID Dokumen tidak ditemukan.', 'error');
-                return;
-            }
+        function tolakDokumen() {
+            Swal.fire({
+                title: 'Tolak Dokumen?',
+                text: "Dokumen akan dikembalikan ke Staff Desa karena terdapat kesalahan data.",
+                icon: 'error',
+                showCancelButton: true,
+                confirmButtonColor: '#dc3545',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Ya, Tolak Surat!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire({ title: 'Memproses...', allowEscapeKey: false, didOpen: () => { Swal.showLoading(); } });
+                    
+                    let formData = new FormData();
+                    formData.append('id_dokumen', idDokumenAktif); 
 
+                    fetch('proses_tolak_surat.php', { method: 'POST', body: formData })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.status === 'success') {
+                            Swal.fire('Ditolak!', data.pesan, 'success').then(() => { window.location.reload(); });
+                        } else {
+                            Swal.fire('Error!', data.pesan, 'error');
+                        }
+                    })
+                    .catch(error => { Swal.fire('Error!', 'Gagal menghubungi server.', 'error'); });
+                }
+            });
+        }
+
+        function prosesKriptografi() {
             Swal.fire({
                 title: 'Konfirmasi Pengesahan',
-                text: "Apakah Anda yakin ingin mengesahkan dokumen ini menggunakan Private Key Anda?",
+                text: "Yakin ingin mengesahkan menggunakan Private Key Anda?",
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#198754',
                 cancelButtonColor: '#6c757d',
-                confirmButtonText: 'Ya, Tandatangani (TTE)'
+                confirmButtonText: 'Ya, TTE Sekarang'
             }).then((result) => {
                 if (result.isConfirmed) {
-                    
-                    Swal.fire({
-                        title: 'Memproses Kriptografi...',
-                        html: 'Menjalankan Algoritma Hashing (SHA-256) & RSA...',
-                        allowEscapeKey: false,
-                        allowOutsideClick: false,
-                        didOpen: () => { Swal.showLoading(); }
-                    });
+                    Swal.fire({ title: 'Kriptografi Berjalan...', html: 'Hashing SHA-256 & Enkripsi RSA', allowEscapeKey: false, didOpen: () => { Swal.showLoading(); } });
 
                     let formData = new FormData();
                     formData.append('id_dokumen', idDokumenAktif); 
 
-                    fetch('proses_sahkan_surat.php', {
-                        method: 'POST',
-                        body: formData
-                    })
+                    fetch('proses_sahkan_surat.php', { method: 'POST', body: formData })
                     .then(response => response.json())
                     .then(data => {
                         if (data.status === 'success') {
-                            tampilkanQR(data.qr_path);
+                            const qrContainer = document.getElementById('qrContainer');
+                            qrContainer.innerHTML = `<img src="${data.qr_path}" style="width:100%;height:100%;object-fit:cover;">`;
+                            qrContainer.className = 'qr-box signed';
+                            qrContainer.style.border = "2px solid #198754";
 
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Dokumen Sah!',
-                                text: data.pesan,
-                                confirmButtonColor: '#198754'
-                            }).then(() => {
-                                window.location.reload(); 
-                            });
-
+                            Swal.fire('Dokumen Sah!', data.pesan, 'success');
+                            
                             document.getElementById('btnSahkan').classList.add('d-none');
+                            document.getElementById('btnTolak').classList.add('d-none');
                             document.getElementById('btnCetak').classList.remove('d-none');
                             document.getElementById('btnCetak').setAttribute('onclick', `window.location.href='cetak_surat.php?id=${idDokumenAktif}'`);
                         } else {
                             Swal.fire('Error!', data.pesan, 'error');
                         }
-                    })
-                    .catch(error => {
-                        console.error('Error:', error);
-                        Swal.fire('Error!', 'Gagal memproses data di server. Cek koneksi / file PHP.', 'error');
-                    });
+                    }).catch(error => { Swal.fire('Error!', 'Gagal memproses ke server.', 'error'); });
                 }
             });
-        }
-
-        function tampilkanQR(imagePath) {
-            const qrContainer = document.getElementById('qrContainer');
-            qrContainer.innerHTML = `<img src="${imagePath}" alt="QR Code Signature" style="width: 100%; height: 100%; object-fit: cover;">`;
-            qrContainer.classList.remove('qr-box');
-            qrContainer.classList.add('qr-box', 'signed');
-            qrContainer.style.border = "2px solid #198754";
         }
     </script>
 </body>
