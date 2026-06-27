@@ -114,6 +114,18 @@ $totalSah = $resultSelesai ? $resultSelesai->fetch_assoc()['total_sah'] : 0;
                             <p class="text-muted small mb-4">Arahkan kamera ke QR Code yang terdapat pada dokumen fisik Anda.</p>
                             
                             <div id="reader"></div>
+                            
+                            <div class="d-flex gap-2 mt-3">
+                                <button onclick="gantiKamera()" class="btn btn-outline-success w-50" style="border-radius: 50px;">
+                                    <i class="bi bi-arrow-repeat"></i> Putar Kamera
+                                </button>
+                                
+                                <button onclick="document.getElementById('file-input').click()" class="btn btn-outline-secondary w-50" style="border-radius: 50px;">
+                                    <i class="bi bi-image"></i> Pilih Galeri
+                                </button>
+                                <input type="file" id="file-input" accept="image/*" style="display: none;" onchange="scanGaleri(event)">
+                            </div>
+
                         </div>
                     </div>
                 </div>
@@ -178,12 +190,37 @@ $totalSah = $resultSelesai ? $resultSelesai->fetch_assoc()['total_sah'] : 0;
         }
 
         document.addEventListener("DOMContentLoaded", function() {
-            let html5QrcodeScanner; 
-            
-            function onScanSuccess(decodedText, decodedResult) {
-                // 1. Hentikan kamera agar tidak men-scan berulang kali
-                if (html5QrcodeScanner) {
-                    html5QrcodeScanner.clear();
+            let html5QrCode;
+            let pakaiKameraDepan = false; // Default: kamera belakang (environment)
+
+            // FUNGSI MULAI KAMERA
+            function mulaiKamera() {
+                const modeKamera = pakaiKameraDepan ? "user" : "environment";
+                html5QrCode = new Html5Qrcode("reader");
+
+                html5QrCode.start(
+                    { facingMode: modeKamera },
+                    {
+                        fps: 10,
+                        qrbox: { width: 250, height: 250 }
+                    },
+                    onScanSuccess,
+                    onScanFailure
+                ).catch((err) => {
+                    console.error("Gagal akses kamera:", err);
+                    document.getElementById('reader').innerHTML = `
+                        <div class="alert alert-danger m-3 text-start small">
+                            <i class="bi bi-exclamation-triangle-fill"></i> 
+                            Kamera gagal dimuat! Pastikan browser mendapat izin kamera dan Anda menggunakan jaringan aman (HTTPS/localhost).
+                        </div>`;
+                });
+            }
+
+            // FUNGSI SAAT QR BERHASIL TERBACA (DARI KAMERA ATAU GALERI)
+            function onScanSuccess(decodedText) {
+                // 1. Hentikan kamera (jika sedang menyala)
+                if (html5QrCode && html5QrCode.getState() !== 1) { 
+                    html5QrCode.stop().then(() => html5QrCode.clear()).catch(e => console.log(e));
                 }
                 
                 // 2. Munculkan loading pop-up
@@ -195,12 +232,11 @@ $totalSah = $resultSelesai ? $resultSelesai->fetch_assoc()['total_sah'] : 0;
                     didOpen: () => { Swal.showLoading(); }
                 });
 
-                // 3. Request ke api_verifikasi.php menggunakan AJAX (Fetch API) tanpa pindah halaman
+                // 3. Request ke backend menggunakan Fetch API
                 fetch(decodedText)
                     .then(response => response.json())
                     .then(data => {
                         if (data.status === 'success') {
-                            // JIKA DOKUMEN ASLI
                             Swal.fire({
                                 title: 'Dokumen Terverifikasi Asli!',
                                 html: `
@@ -219,20 +255,15 @@ $totalSah = $resultSelesai ? $resultSelesai->fetch_assoc()['total_sah'] : 0;
                                 icon: 'success',
                                 confirmButtonColor: '#198754',
                                 confirmButtonText: 'Tutup & Scan Lagi'
-                            }).then(() => {
-                                window.location.reload(); // Reload untuk menyalakan kamera lagi
-                            });
+                            }).then(() => window.location.reload());
                         } else {
-                            // JIKA DOKUMEN PALSU ATAU DIMANIPULASI
                             Swal.fire({
                                 title: 'Dokumen Tidak Valid!',
                                 text: data.pesan,
                                 icon: 'error',
                                 confirmButtonColor: '#dc3545',
                                 confirmButtonText: 'Tutup & Scan Lagi'
-                            }).then(() => {
-                                window.location.reload(); 
-                            });
+                            }).then(() => window.location.reload());
                         }
                     })
                     .catch(error => {
@@ -243,26 +274,69 @@ $totalSah = $resultSelesai ? $resultSelesai->fetch_assoc()['total_sah'] : 0;
                             icon: 'warning',
                             confirmButtonColor: '#6c757d',
                             confirmButtonText: 'Tutup & Coba Lagi'
-                        }).then(() => {
-                            window.location.reload();
-                        });
+                        }).then(() => window.location.reload());
                     });
             }
 
             function onScanFailure(error) {
-                // Biarkan kosong, ini normal saat kamera belum menemukan kotak QR
+                // Biarkan kosong, akan diabaikan jika QR belum pas di layar
             }
 
-            try {
-                html5QrcodeScanner = new Html5QrcodeScanner("reader", { fps: 10, qrbox: {width: 250, height: 250}, rememberLastUsedCamera: true }, false);
-                html5QrcodeScanner.render(onScanSuccess, onScanFailure);
-            } catch (err) {
-                document.getElementById('reader').innerHTML = `
-                    <div class="alert alert-danger m-3 text-start small">
-                        <i class="bi bi-exclamation-triangle-fill"></i> 
-                        Kamera diblokir oleh browser! Pastikan Anda mengizinkan akses kamera dan mengakses URL menggunakan <b>localhost</b>.
-                    </div>`;
-            }
+            // Eksekusi: hidupkan kamera saat web pertama kali dibuka
+            mulaiKamera();
+
+            // ==========================================
+            // TOMBOL PUTAR KAMERA
+            // ==========================================
+            // ==========================================
+            // TOMBOL PILIH DARI GALERI
+            // ==========================================
+            window.scanGaleri = function(event) {
+                if (event.target.files.length === 0) return;
+                
+                const file = event.target.files[0];
+                
+                Swal.fire({
+                    title: 'Memindai Gambar...',
+                    allowEscapeKey: false,
+                    allowOutsideClick: false,
+                    didOpen: () => { Swal.showLoading(); }
+                });
+
+                // Buat fungsi khusus untuk memindai file
+                const eksekusiScanFile = () => {
+                    html5QrCode.scanFile(file, true)
+                        .then(decodedText => {
+                            Swal.close();
+                            onScanSuccess(decodedText); // Jika terbaca, jalankan fungsi sukses
+                        })
+                        .catch(err => {
+                            // Jika gambar buram atau bukan QR Code
+                            Swal.fire({
+                                title: 'QR Code Tidak Terdeteksi!',
+                                text: 'Pastikan gambar yang dipilih memiliki bentuk QR Code yang tajam dan jelas.',
+                                icon: 'warning',
+                                confirmButtonColor: '#6c757d'
+                            }).then(() => {
+                                mulaiKamera(); // Nyalakan kamera lagi jika gagal scan galeri
+                            });
+                            event.target.value = ''; // Reset inputan file
+                        });
+                };
+
+                // CEK: Jika kamera sedang menyala (state 2 = scanning), matikan dulu!
+                if (html5QrCode && html5QrCode.getState() === 2) {
+                    html5QrCode.stop().then(() => {
+                        html5QrCode.clear();
+                        eksekusiScanFile(); // Jalankan scan file setelah kamera mati
+                    }).catch(err => {
+                        console.error("Gagal mematikan kamera:", err);
+                        eksekusiScanFile(); // Paksa jalan jika stop gagal
+                    });
+                } else {
+                    eksekusiScanFile();
+                }
+            };
         });
     </script>
 </body>

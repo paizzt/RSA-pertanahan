@@ -35,6 +35,7 @@ $riwayatTerbaru = $conn->query($queryRiwayat);
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 
     <style>
         body {
@@ -229,6 +230,8 @@ $riwayatTerbaru = $conn->query($queryRiwayat);
                                         <td>
                                             <?php if($row['status'] == 'disahkan'): ?>
                                                 <span class="badge-success"><i class="bi bi-check-circle me-1"></i> Disahkan</span>
+                                            <?php elseif($row['status'] == 'ditolak'): ?>
+                                                <span class="badge-danger" style="background-color: #dc3545; color: white; padding: 5px 10px; border-radius: 20px; font-weight: 500; font-size: 0.85rem;"><i class="bi bi-x-circle me-1"></i> Ditolak</span>
                                             <?php else: ?>
                                                 <span class="badge-pending"><i class="bi bi-hourglass-split me-1"></i> Pending TTE</span>
                                             <?php endif; ?>
@@ -238,6 +241,10 @@ $riwayatTerbaru = $conn->query($queryRiwayat);
                                                 <a href="cetak_surat.php?id=<?= $row['id_dokumen'] ?>" class="btn btn-outline-success btn-sm px-3" style="border-radius: 20px;">
                                                     <i class="bi bi-printer me-1"></i> Cetak
                                                 </a>
+                                            <?php elseif($row['status'] == 'ditolak'): ?>
+                                                <button class="btn btn-outline-danger btn-sm px-3" onclick="Swal.fire('Catatan Penolakan', '<?= htmlspecialchars($row['catatan_penolakan'] ?? '', ENT_QUOTES, 'UTF-8') ?>', 'error')" style="border-radius: 20px;">
+                                                    <i class="bi bi-info-circle me-1"></i> Catatan
+                                                </button>
                                             <?php else: ?>
                                                 <button class="btn btn-outline-secondary btn-sm px-3" disabled style="border-radius: 20px;">
                                                     <i class="bi bi-printer me-1"></i> Cetak
@@ -263,5 +270,6 @@ $riwayatTerbaru = $conn->query($queryRiwayat);
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </body>
 </html>

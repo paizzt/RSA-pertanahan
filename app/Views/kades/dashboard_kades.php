@@ -133,7 +133,7 @@
                                     <small class="text-muted">.../SKKT/DP/VII/2026</small>
                                 </td>
                                 <td>
-                                    <i class="bi bi-person me-1"></i> ABD KARIM<br>
+                                    <i class="bi bi-person me-1"></i> Nama Pemohon<br>
                                     <small class="text-muted">Luas: 1.624 M2</small>
                                 </td>
                                 <td>17 Juni 2026</td>
@@ -155,7 +155,7 @@
         <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content">
                 <div class="modal-header bg-light">
-                    <h5 class="modal-title fw-bold" id="modalDokumenLabel"><i class="bi bi-file-earmark-text text-primary me-2"></i> Preview Dokumen: ABD KARIM</h5>
+                    <h5 class="modal-title fw-bold" id="modalDokumenLabel"><i class="bi bi-file-earmark-text text-primary me-2"></i> Preview Dokumen: Nama Pemohon</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 
@@ -181,7 +181,7 @@
                         <p>Yang bertanda tangan di bawah ini Kepala Desa Pakatto dan Kepala Dusun Pakatto Lompo Kecamatan Bontomarannu Kabupaten Gowa, menerangkan bahwa :</p>
                         
                         <table style="width: 100%; margin-bottom: 10px; margin-left: 20px;">
-                            <tr><td width="30%">Nama</td><td width="2%">:</td><td><b>ABD KARIM</b></td></tr>
+                            <tr><td width="30%">Nama</td><td width="2%">:</td><td><b>[Nama Pemohon]</b></td></tr>
                             <tr><td>Tempat/Tgl Lahir</td><td>:</td><td>Makassar, 29 Desember 1974</td></tr>
                             <tr><td>Pekerjaan</td><td>:</td><td>Buruh Harian Lepas</td></tr>
                             <tr><td>Alamat</td><td>:</td><td>Jl Sermani No 3 Kel Tallo Baru...</td></tr>

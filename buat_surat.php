@@ -64,28 +64,31 @@
 
         /* Styling Kertas Surat A4 */
         .paper-a4 {
-            width: 210mm; min-height: 297mm; background: white; padding: 20mm 25mm;
+            width: 210mm; height: 297mm; max-height: 297mm; overflow: hidden; background: white; padding: 15mm 20mm;
             box-shadow: 0 10px 30px rgba(0,0,0,0.15); font-family: 'Times New Roman', Times, serif; 
-            font-size: 12pt; line-height: 1.5; color: #000;
+            font-size: 11pt; line-height: 1.3; color: #000; box-sizing: border-box; position: relative;
         }
+        .paper-a4 p, .paper-a4 ol { margin: 5px 0; }
 
         /* Kop Surat */
-        .kop-surat { text-align: center; border-bottom: 3px solid #000; padding-bottom: 10px; margin-bottom: 20px; }
-        .kop-surat h4, .kop-surat h3 { margin: 0; font-weight: bold; line-height: 1.2; }
-        .kop-surat p { margin: 0; font-size: 10pt; }
+        .kop-surat { text-align: center; border-bottom: 3px solid #000; padding-bottom: 5px; margin-bottom: 10px; }
+        .kop-surat img { width: 65px; height: auto; margin-bottom: 3px; }
+        .kop-surat h4 { margin: 0; font-weight: bold; font-size: 13pt; line-height: 1.1; }
+        .kop-surat h3 { margin: 0; font-weight: bold; font-size: 14pt; line-height: 1.1; }
 
         /* Detail Isi Surat */
-        .judul-surat { text-align: center; font-weight: bold; text-decoration: underline; margin-bottom: 0; font-size: 14pt; }
-        .nomor-surat { text-align: center; margin-bottom: 20px; }
-        .table-data td { padding: 2px 5px; vertical-align: top; }
+        .judul-surat { text-align: center; font-weight: bold; text-decoration: underline; margin-bottom: 0; font-size: 13pt; }
+        .nomor-surat { text-align: center; margin-bottom: 10px; font-size: 11pt; }
+        .table-data { margin-bottom: 5px; }
+        .table-data td { padding: 1px 5px; vertical-align: top; }
 
         /* Placeholder */
         .empty-placeholder { color: #dc3545; font-style: italic; background-color: #ffe6e6; padding: 0 4px; border-radius: 3px; }
 
         /* Area Tanda Tangan */
-        .signature-area { margin-top: 50px; text-align: center; }
+        .signature-area { margin-top: 20px; text-align: center; }
         .qr-placeholder {
-            width: 80px; height: 80px; border: 2px dashed #ccc; margin: 10px auto;
+            width: 80px; height: 80px; border: 2px dashed #ccc; margin: 5px auto;
             display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: #999; background: #f8f9fa;
         }
 
@@ -166,7 +169,7 @@
                 <h6 class="fw-bold text-success mt-4 mb-3 border-bottom pb-2">Data Identitas</h6>
                 <div class="mb-3">
                     <label class="form-label">Nama Lengkap</label>
-                    <input type="text" class="form-control" id="in_nama" placeholder="Contoh: ABD KARIM" oninput="updatePreview()" required>
+                    <input type="text" class="form-control" id="in_nama" placeholder="" oninput="updatePreview()" required>
                 </div>
                 <div class="row mb-3">
                     <div class="col-md-6">
@@ -175,7 +178,7 @@
                     </div>
                     <div class="col-md-6">
                         <label class="form-label">Tanggal Lahir</label>
-                        <input type="date" class="form-control" id="in_tgl_lahir" oninput="updatePreview()" required>
+                        <input type="text" class="form-control" id="in_tgl_lahir" placeholder="29 Desember 1974" oninput="updatePreview()" required>
                     </div>
                 </div>
                 <div class="mb-3">
@@ -209,8 +212,8 @@
                     </div>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Dijual Kepada (Nama Pembeli)</label>
-                    <input type="text" class="form-control" id="in_pembeli" placeholder="ARFANSYAH" oninput="updatePreview()" required>
+                    <label class="form-label">Tercatat Atas Nama</label>
+                    <input type="text" class="form-control" id="in_pembeli" placeholder="Nama Pemilik" oninput="updatePreview()" required>
                 </div>
 
                 <h6 class="fw-bold text-success mt-4 mb-3 border-bottom pb-2">Batas-Batas Tanah</h6>
@@ -249,16 +252,11 @@
         <div class="preview-pane">
             <div class="paper-a4">
                 
-                <div class="kop-surat">
-                        <div style="float:left; width:15%; text-align:center;">
-                            <img src="assets/img/logo.png" alt="Logo Gowa" style="width: 70px; height: auto; margin: 0 auto;">
-                        </div>
-                    <div style="float:left; width:85%;">
-                        <h4>PEMERINTAH KABUPATEN GOWA</h4>
-                        <h3>KECAMATAN BONTOMARANNU</h3>
-                        <h3>DESA PAKATTO</h3>
-                    </div>
-                    <div style="clear:both;"></div>
+                <div class="kop-surat" style="text-align: center; border-bottom: 3px solid #000; padding-bottom: 10px; margin-bottom: 20px;">
+                    <img src="assets/img/logo.png" alt="Logo Gowa" style="width: 70px; height: auto; margin-bottom: 5px;">
+                    <h4 style="margin:0; font-weight:bold; font-size:16px;">PEMERINTAH KABUPATEN GOWA</h4>
+                    <h3 style="margin:0; font-weight:bold; font-size:18px;">KECAMATAN BONTOMARANNU</h3>
+                    <h3 style="margin:0; font-weight:bold; font-size:18px;">DESA PAKATTO</h3>
                 </div>
 
                 <div class="judul-surat" id="out_jenis_surat">SURAT KETERANGAN KEPEMILIKAN TANAH</div>
@@ -267,38 +265,75 @@
                     Nomor : <span id="out_nomor" class="empty-placeholder">[Nomor]</span><span id="teks_suffix_preview">/SKKT/DP/VII/2026</span>
                 </div>
 
-                <p>Yang bertanda tangan di bawah ini Kepala Desa Pakatto Kecamatan Bontomarannu Kabupaten Gowa, menerangkan bahwa :</p>
-                
-                <table class="table-data" style="width: 100%; margin-bottom: 10px; margin-left: 20px;">
-                    <tr><td width="25%">Nama</td><td width="2%">:</td><td><b id="out_nama" class="empty-placeholder">[Nama Lengkap]</b></td></tr>
-                    <tr><td>Tempat/Tgl Lahir</td><td>:</td><td><span id="out_tempat_lahir" class="empty-placeholder">[Tempat]</span>, <span id="out_tgl_lahir" class="empty-placeholder">[Tgl Lahir]</span></td></tr>
-                    <tr><td>Pekerjaan</td><td>:</td><td><span id="out_pekerjaan" class="empty-placeholder">[Pekerjaan]</span></td></tr>
-                    <tr><td style="vertical-align: top;">Alamat</td><td style="vertical-align: top;">:</td><td><span id="out_alamat" class="empty-placeholder">[Alamat Lengkap]</span></td></tr>
-                </table>
+                <div id="template_skkt">
+                    <p>Yang bertanda tangan di bawah ini Kepala Desa Pakatto dan Kepala Dusun Pakatto Lompo Kecamatan Bontomarannu Kabupaten Gowa, menerangkan bahwa :</p>
+                    
+                    <table class="table-data" style="width: 100%; margin-bottom: 10px;">
+                        <tr><td width="25%">Nama</td><td width="2%">:</td><td><b id="out_nama" class="empty-placeholder">[Nama Lengkap]</b></td></tr>
+                        <tr><td>Tempat/Tgl Lahir</td><td>:</td><td><span id="out_tempat_lahir" class="empty-placeholder">[Tempat]</span>, <span id="out_tgl_lahir" class="empty-placeholder">[Tgl Lahir]</span></td></tr>
+                        <tr><td>Pekerjaan</td><td>:</td><td><span id="out_pekerjaan" class="empty-placeholder">[Pekerjaan]</span></td></tr>
+                        <tr><td>Alamat</td><td>:</td><td><span id="out_alamat" class="empty-placeholder">[Alamat Lengkap]</span></td></tr>
+                    </table>
 
-                <p style="text-align: justify; text-indent: 30px;">
-                    Benar nama tersebut memiliki, menguasai sebidang tanah Kering/Darat berdasarkan Rincik Persil Nomor <b id="out_persil" class="empty-placeholder">[Persil]</b> Kohir Nomor <b id="out_kohir" class="empty-placeholder">[Kohir]</b> dengan luas <b id="out_luas" class="empty-placeholder">[Luas]</b> M2, dengan NOP <span id="out_nop" class="empty-placeholder">[NOP]</span> yang terletak di Dusun Pakatto Lompo Desa Pakatto Kecamatan Bontomarannu Kabupaten Gowa.
-                </p>
+                    <p style="text-align: justify;">
+                        Benar nama tersebut memiliki, menguasai sebidang tanah Kering/Darat berdasarkan Rincik Persil Nomor <b id="out_persil" class="empty-placeholder">[Persil]</b> DI Kohir Nomor <b id="out_kohir" class="empty-placeholder">[Kohir]</b> CI dengan luas <b id="out_luas" class="empty-placeholder">[Luas]</b> M² tercatat atas nama : <b id="out_pembeli" class="empty-placeholder">[Nama Pemilik]</b>, dengan SPPT PBB Nomor : <span id="out_nop" class="empty-placeholder">[NOP]</span> Yang diperoleh secara hibah langsung dengan luas <span id="out_luas2" class="empty-placeholder">[Luas]</span> M² yang terletak di Dusun Pakatto Lompo Desa Pakatto Kecamatan Bontomarannu Kabupaten Gowa., Adapun batas-batas tanah tersebut sebagai berikut :
+                    </p>
 
-                <p style="text-align: justify; text-indent: 30px;">
-                    Dan dijual kepada Saudara/i <b id="out_pembeli" class="empty-placeholder">[Nama Pembeli]</b> dengan luas <span id="out_luas2" class="empty-placeholder">[Luas]</span> M2. Adapun batas-batas tanah tersebut sebagai berikut :
-                </p>
+                    <table class="table-data" style="width: 100%; margin-left: 20px; margin-bottom: 10px;">
+                        <tr><td width="25%">Sebelah Utara</td><td width="2%">:</td><td><span id="out_utara" class="empty-placeholder">[Utara]</span></td></tr>
+                        <tr><td>Sebelah Timur</td><td>:</td><td><span id="out_timur" class="empty-placeholder">[Timur]</span></td></tr>
+                        <tr><td>Sebelah Selatan</td><td>:</td><td><span id="out_selatan" class="empty-placeholder">[Selatan]</span></td></tr>
+                        <tr><td>Sebelah Barat</td><td>:</td><td><span id="out_barat" class="empty-placeholder">[Barat]</span></td></tr>
+                    </table>
 
-                <table class="table-data" style="width: 100%; margin-left: 20px; margin-bottom: 10px;">
-                    <tr><td width="25%">Sebelah Utara</td><td width="2%">:</td><td><span id="out_utara" class="empty-placeholder">[Utara]</span></td></tr>
-                    <tr><td>Sebelah Timur</td><td>:</td><td><span id="out_timur" class="empty-placeholder">[Timur]</span></td></tr>
-                    <tr><td>Sebelah Selatan</td><td>:</td><td><span id="out_selatan" class="empty-placeholder">[Selatan]</span></td></tr>
-                    <tr><td>Sebelah Barat</td><td>:</td><td><span id="out_barat" class="empty-placeholder">[Barat]</span></td></tr>
-                </table>
+                    <p style="text-align: justify;">
+                        Demikian Surat Keterangan Kepemilikan Tanah ini dibuat untuk dipergunakan sebagaimana mestinya dan apabila Surat Keterangan Kepemilikan ini tidak benar, maka kami siap di tuntut sesuai hukum yang berlaku.
+                    </p>
+                </div>
 
-                <p style="text-align: justify; text-indent: 30px;">
-                    Demikian Surat Keterangan ini dibuat untuk dipergunakan sebagaimana mestinya dan apabila Surat Keterangan ini tidak benar, maka kami siap dituntut sesuai hukum yang berlaku.
-                </p>
+                <div id="template_skts" style="display: none;">
+                    <p>Yang bertanda tangan di bawah ini :</p>
+                    
+                    <table class="table-data" style="width: 100%; margin-bottom: 10px;">
+                        <tr><td width="25%">Nama</td><td width="2%">:</td><td><b id="out_nama_2" class="empty-placeholder">[Nama Lengkap]</b></td></tr>
+                        <tr><td>Tempat/Tgl Lahir</td><td>:</td><td><span id="out_tempat_lahir_2" class="empty-placeholder">[Tempat]</span>, <span id="out_tgl_lahir_2" class="empty-placeholder">[Tgl Lahir]</span></td></tr>
+                        <tr><td>Pekerjaan</td><td>:</td><td><span id="out_pekerjaan_2" class="empty-placeholder">[Pekerjaan]</span></td></tr>
+                        <tr><td>Alamat</td><td>:</td><td><span id="out_alamat_2" class="empty-placeholder">[Alamat Lengkap]</span></td></tr>
+                    </table>
+
+                    <p style="text-align: justify;">
+                        Dengan ini kami menyatakan dengan sebenarnya bahwa kami betul memiliki sebidang Tanah yang terletak di Dusun Pakatto Lompo Desa Pakatto Kecamatan Bontomarannu kabupaten Gowa. Dengan Persil Nomor <b id="out_persil_2" class="empty-placeholder">[Persil]</b> DI Kohir Nomor <b id="out_kohir_2" class="empty-placeholder">[Kohir]</b> CI dengan luas <b id="out_luas_3" class="empty-placeholder">[Luas]</b> M² tercatat atas nama : <b id="out_pembeli_2" class="empty-placeholder">[Nama Pemilik]</b>, dengan SPPT PBB Nomor : <span id="out_nop_2" class="empty-placeholder">[NOP]</span> Yang diperoleh secara hibah langsung dengan luas <span id="out_luas_4" class="empty-placeholder">[Luas]</span> M² dengan Batas-Batas sebagai Berikut:
+                    </p>
+
+                    <table class="table-data" style="width: 100%; margin-left: 20px; margin-bottom: 10px;">
+                        <tr><td width="25%">Sebelah Utara</td><td width="2%">:</td><td><span id="out_utara_2" class="empty-placeholder">[Utara]</span></td></tr>
+                        <tr><td>Sebelah Timur</td><td>:</td><td><span id="out_timur_2" class="empty-placeholder">[Timur]</span></td></tr>
+                        <tr><td>Sebelah Selatan</td><td>:</td><td><span id="out_selatan_2" class="empty-placeholder">[Selatan]</span></td></tr>
+                        <tr><td>Sebelah Barat</td><td>:</td><td><span id="out_barat_2" class="empty-placeholder">[Barat]</span></td></tr>
+                    </table>
+
+                    <p style="text-align: justify; margin-bottom: 5px;">
+                        Surat-Surat Bukti foto copy terlampir, Bahwa pada saat di buat surat pernyataan ini tanah tersebut
+                    </p>
+                    <ol style="margin-top: 0; margin-bottom: 10px; padding-left: 20px; text-align: justify;">
+                        <li>Tidak sengketa baik haknya maupun batas-Batasnya</li>
+                        <li>Tidak pernah dijual belikan kepada siapapun</li>
+                        <li>Tidak menjadi jaminan di Bank Pemerintah maupun swasta</li>
+                        <li>Tidak pernah dikuasai kepada orang lain, dengan hak apapun jua</li>
+                        <li>Belum pernah dibuatkan/dikeluarkan sertifikat.</li>
+                    </ol>
+
+                    <p style="text-align: justify;">
+                        Demikian surat pernyataan ini kami buat dengan sebenarnya dan apabila di kemudian hari surat pernyataan ini tidak benar, Maka kami tidak melibatkan pihak lain. Bersedia dituntut berdasarkan hukum yang berlaku.
+                    </p>
+                </div>
 
                 <table style="width: 100%; margin-top: 40px;" class="signature-area">
                     <tr>
                         <td width="50%"></td>
-                        <td width="50%">Pakatto, <span id="out_tanggal_surat" class="empty-placeholder">[Tanggal]</span></td>
+                        <td width="50%">
+                            Pakatto, <span id="out_tanggal_surat" class="empty-placeholder">[Tanggal]</span>
+                        </td>
                     </tr>
                     <tr>
                         <td></td>
@@ -307,7 +342,8 @@
                             <b>Kepala Desa Pakatto</b>
                             
                             <div class="qr-placeholder">
-                                <i class="bi bi-qr-code"></i><br>QR TTE<br>(Menunggu)
+                                <i class="bi bi-qr-code"></i><br>
+                                QR TTE<br>(Menunggu)
                             </div>
                             
                             <u><b>B A S I R, SE</b></u>
@@ -324,50 +360,67 @@
 
     <script>
         function updatePreview() {
-            // --- LOGIKA UPDATE SUFFIX NOMOR SURAT DINAMIS ---
-            let jenisSurat = document.getElementById('in_jenis_surat').value;
-            let kodeSurat = jenisSurat.includes("TIDAK SENGKETA") ? "SKTS" : "SKKT";
-            
-            let date = new Date();
+            let jenisSurat = document.getElementById('in_jenis_surat') ? document.getElementById('in_jenis_surat').value : '';
+            if (jenisSurat.includes("TIDAK SENGKETA")) {
+                if (document.getElementById('template_skkt')) document.getElementById('template_skkt').style.display = 'none';
+                if (document.getElementById('template_skts')) document.getElementById('template_skts').style.display = 'block';
+            } else {
+                if (document.getElementById('template_skkt')) document.getElementById('template_skkt').style.display = 'block';
+                if (document.getElementById('template_skts')) document.getElementById('template_skts').style.display = 'none';
+            }
+
             let romawi = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
-            let bulanRomawi = romawi[date.getMonth()];
-            let tahun = date.getFullYear();
             
-            let formatSuffix = `/${kodeSurat}/DP/${bulanRomawi}/${tahun}`;
+            let dateVal = document.getElementById('in_tanggal_surat').value;
+            let currentMonth = new Date().getMonth();
+            let currentYear = new Date().getFullYear();
             
-            document.getElementById('teks_suffix_form').innerText = formatSuffix;
-            document.getElementById('teks_suffix_preview').innerText = formatSuffix;
-            // -------------------------------------------------
+            if (dateVal !== "") {
+                let parsedDate = new Date(dateVal);
+                if (!isNaN(parsedDate.getTime())) {
+                    currentMonth = parsedDate.getMonth();
+                    currentYear = parsedDate.getFullYear();
+                }
+            }
+            
+            let bulanRomawi = romawi[currentMonth];
+            let kodeSurat = jenisSurat.includes("TIDAK SENGKETA") ? "SKTS" : "SKKT";
+            let defaultSuffix = `/${kodeSurat}/DP/${bulanRomawi}/${currentYear}`;
+            
+            let suffixFormEl = document.getElementById('teks_suffix_form');
+            if (suffixFormEl) suffixFormEl.innerText = defaultSuffix;
+            let suffixPreviewEl = document.getElementById('teks_suffix_preview');
+            if (suffixPreviewEl) suffixPreviewEl.innerText = defaultSuffix;
 
             const mapping = {
                 'in_jenis_surat': 'out_jenis_surat',
                 'in_nomor': 'out_nomor',
-                'in_nama': 'out_nama',
-                'in_tempat_lahir': 'out_tempat_lahir',
-                'in_tgl_lahir': 'out_tgl_lahir',
-                'in_pekerjaan': 'out_pekerjaan',
-                'in_alamat': 'out_alamat',
-                'in_persil': 'out_persil',
-                'in_kohir': 'out_kohir',
-                'in_luas': ['out_luas', 'out_luas2'],
-                'in_nop': 'out_nop',
-                'in_pembeli': 'out_pembeli',
-                'in_utara': 'out_utara',
-                'in_timur': 'out_timur',
-                'in_selatan': 'out_selatan',
-                'in_barat': 'out_barat',
+                'in_nama': ['out_nama', 'out_nama_2'],
+                'in_tempat_lahir': ['out_tempat_lahir', 'out_tempat_lahir_2'],
+                'in_tgl_lahir': ['out_tgl_lahir', 'out_tgl_lahir_2'],
+                'in_pekerjaan': ['out_pekerjaan', 'out_pekerjaan_2'],
+                'in_alamat': ['out_alamat', 'out_alamat_2'],
+                'in_persil': ['out_persil', 'out_persil_2'],
+                'in_kohir': ['out_kohir', 'out_kohir_2'],
+                'in_luas': ['out_luas', 'out_luas2', 'out_luas_3', 'out_luas_4'],
+                'in_nop': ['out_nop', 'out_nop_2'],
+                'in_pembeli': ['out_pembeli', 'out_pembeli_2'],
+                'in_utara': ['out_utara', 'out_utara_2'],
+                'in_timur': ['out_timur', 'out_timur_2'],
+                'in_selatan': ['out_selatan', 'out_selatan_2'],
+                'in_barat': ['out_barat', 'out_barat_2'],
                 'in_tanggal_surat': 'out_tanggal_surat'
             };
 
             for (let inputId in mapping) {
                 let inputElement = document.getElementById(inputId);
+                if (!inputElement) continue;
                 let outputId = mapping[inputId];
                 let value = inputElement.value;
 
-                // Format khusus jika input adalah tanggal (YYYY-MM-DD menjadi DD-MM-YYYY)
                 if ((inputId === 'in_tgl_lahir' || inputId === 'in_tanggal_surat') && value !== '') {
                     let dateArr = value.split('-');
-                    value = `${dateArr[2]}-${dateArr[1]}-${dateArr[0]}`; // Merubah urutan tanggal
+                    value = `${dateArr[2]}-${dateArr[1]}-${dateArr[0]}`; 
                 }
 
                 let displayValue = value.trim() === '' ? `[${inputElement.placeholder || 'Kosong'}]` : value;
@@ -376,15 +429,19 @@
                 if (Array.isArray(outputId)) {
                     outputId.forEach(id => {
                         let el = document.getElementById(id);
-                        el.innerText = displayValue;
-                        if(isFilled) el.classList.remove('empty-placeholder');
-                        else el.classList.add('empty-placeholder');
+                        if (el) {
+                            el.innerText = displayValue;
+                            if(isFilled) el.classList.remove('empty-placeholder');
+                            else el.classList.add('empty-placeholder');
+                        }
                     });
                 } else {
                     let el = document.getElementById(outputId);
-                    el.innerText = displayValue;
-                    if(isFilled) el.classList.remove('empty-placeholder');
-                    else el.classList.add('empty-placeholder');
+                    if (el) {
+                        el.innerText = displayValue;
+                        if(isFilled) el.classList.remove('empty-placeholder');
+                        else el.classList.add('empty-placeholder');
+                    }
                 }
             }
         }

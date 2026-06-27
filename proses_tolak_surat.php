@@ -1,24 +1,26 @@
 <?php
-header('Content-Type: application/json; charset=utf-8');
 require_once 'koneksi.php';
+session_start();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id_dokumen = isset($_POST['id_dokumen']) ? (int)$_POST['id_dokumen'] : 0;
 
-    if ($id_dokumen === 0) {
-        echo json_encode(['status' => 'error', 'pesan' => 'ID Dokumen tidak valid.']);
+    $catatan = isset($_POST['catatan_penolakan']) ? trim($_POST['catatan_penolakan']) : '';
+
+    if ($id_dokumen === 0 || empty($catatan)) {
+        header("Location: dashboard_kades.php?msg=error");
         exit;
     }
 
-    // Ubah status dokumen menjadi 'ditolak'
-    $query = "UPDATE dokumen_pertanahan SET status = 'ditolak' WHERE id_dokumen = ?";
+    // Ubah status dokumen menjadi 'ditolak' dan simpan catatan
+    $query = "UPDATE dokumen_pertanahan SET status = 'ditolak', catatan_penolakan = ? WHERE id_dokumen = ?";
     $stmt = $conn->prepare($query);
-    $stmt->bind_param("i", $id_dokumen);
+    $stmt->bind_param("si", $catatan, $id_dokumen);
 
     if ($stmt->execute()) {
-        echo json_encode(['status' => 'success', 'pesan' => 'Dokumen berhasil ditolak. Staff akan melihat status ini di arsip.']);
+        header("Location: dashboard_kades.php?msg=ditolak");
     } else {
-        echo json_encode(['status' => 'error', 'pesan' => 'Gagal menolak dokumen: ' . $stmt->error]);
+        header("Location: dashboard_kades.php?msg=error");
     }
 
     $stmt->close();

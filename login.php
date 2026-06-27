@@ -81,6 +81,7 @@
                     
                     <div class="col-md-5 login-image d-none d-md-flex">
                         <i class="" style="font-size: 5rem; margin-bottom: 20px;"></i>
+                        <img src="assets/img/logo.png" alt="Deskripsi gambar" width="200" height="200">
                         <h3 class="fw-bold mb-3">Portal Internal</h3>
                         <p class="mb-0" style="font-size: 0.9rem; opacity: 0.9;">
                             Sistem Informasi Verifikasi Keaslian Dokumen Pertanahan Berbasis Kriptografi.<br><br>

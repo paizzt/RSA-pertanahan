@@ -86,8 +86,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // 6. GENERATE GAMBAR QR CODE
-    // Sesuaikan localhost ini dengan nama folder project Anda
-    $domain_url = "http://localhost/istem-pertanahan-desa/";
+    
+    $domain_url = "https://qrtanah.my.id/";
     $url_verifikasi = $domain_url . "api_verifikasi.php?id=" . $id_dokumen . "&sign=" . urlencode($digital_signature);
     
     // Fungsi generateQR akan membuat file PNG dan me-return path-nya

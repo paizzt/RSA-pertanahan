@@ -155,7 +155,7 @@
                                     Kepemilikan Tanah<br>
                                     <small class="text-muted">Luas: 1.624 M2</small>
                                 </td>
-                                <td><i class="bi bi-person me-1"></i> ABD KARIM</td>
+                                <td><i class="bi bi-person me-1"></i> Nama Pemohon</td>
                                 <td>17 Juni 2026</td>
                                 <td><span class="badge-success"><i class="bi bi-check-circle me-1"></i> Disahkan</span></td>
                                 <td class="text-center">
