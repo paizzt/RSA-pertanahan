@@ -183,7 +183,14 @@
                             </div>
                             <div class="col-5">
                                 <label class="form-label text-muted small">Tahun</label>
-                                <input type="text" class="form-control" id="in_tahun_surat" value="<?= date('Y') ?>" oninput="updatePreview()" required>
+                                <select class="form-select" id="in_tahun_surat" onchange="updatePreview()">
+                                    <?php 
+                                    $currentYear = date('Y');
+                                    for($i = $currentYear - 5; $i <= $currentYear + 5; $i++): 
+                                    ?>
+                                        <option value="<?= $i ?>" <?= $i == $currentYear ? 'selected' : '' ?>><?= $i ?></option>
+                                    <?php endfor; ?>
+                                </select>
                             </div>
                         </div>
                     </div>
