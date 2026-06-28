@@ -158,10 +158,7 @@
                         </div>
                         <div class="mb-2">
                             <label class="form-label">Nomor Surat</label>
-                            <div class="input-group">
-                                <input type="text" class="form-control" id="in_nomor" placeholder="015" oninput="updatePreview()" required>
-                                <span class="input-group-text bg-white" id="teks_suffix_form">/SKKT/DP/VII/2026</span>
-                            </div>
+                            <input type="text" class="form-control" id="in_nomor" placeholder="Misal: 015/SKKT/DP/VII/2026" oninput="updatePreview()" required>
                         </div>
                     </div>
                 </div>
@@ -262,7 +259,7 @@
                 <div class="judul-surat" id="out_jenis_surat">SURAT KETERANGAN KEPEMILIKAN TANAH</div>
                 
                 <div class="nomor-surat">
-                    Nomor : <span id="out_nomor" class="empty-placeholder">[Nomor]</span><span id="teks_suffix_preview">/SKKT/DP/VII/2026</span>
+                    Nomor : <span id="out_nomor" class="empty-placeholder">[Nomor]</span>
                 </div>
 
                 <div id="template_skkt">
@@ -369,28 +366,7 @@
                 if (document.getElementById('template_skts')) document.getElementById('template_skts').style.display = 'none';
             }
 
-            let romawi = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
-            
-            let dateVal = document.getElementById('in_tanggal_surat').value;
-            let currentMonth = new Date().getMonth();
-            let currentYear = new Date().getFullYear();
-            
-            if (dateVal !== "") {
-                let parsedDate = new Date(dateVal);
-                if (!isNaN(parsedDate.getTime())) {
-                    currentMonth = parsedDate.getMonth();
-                    currentYear = parsedDate.getFullYear();
-                }
-            }
-            
-            let bulanRomawi = romawi[currentMonth];
-            let kodeSurat = jenisSurat.includes("TIDAK SENGKETA") ? "SKTS" : "SKKT";
-            let defaultSuffix = `/${kodeSurat}/DP/${bulanRomawi}/${currentYear}`;
-            
-            let suffixFormEl = document.getElementById('teks_suffix_form');
-            if (suffixFormEl) suffixFormEl.innerText = defaultSuffix;
-            let suffixPreviewEl = document.getElementById('teks_suffix_preview');
-            if (suffixPreviewEl) suffixPreviewEl.innerText = defaultSuffix;
+
 
             const mapping = {
                 'in_jenis_surat': 'out_jenis_surat',
@@ -462,10 +438,7 @@
                     
                     Swal.fire({ title: 'Menyimpan Dokumen...', allowEscapeKey: false, didOpen: () => { Swal.showLoading(); } });
 
-                    // GABUNGKAN ANGKA INPUT DENGAN SUFFIX SEBELUM DISIMPAN KE DB!
-                    let angkaNomor = document.getElementById('in_nomor').value;
-                    let teksSuffix = document.getElementById('teks_suffix_form').innerText;
-                    let nomorLengkap = angkaNomor + teksSuffix;
+                    let nomorLengkap = document.getElementById('in_nomor').value;
 
                     let formData = new FormData();
                     formData.append('jenis_surat', document.getElementById('in_jenis_surat').value);

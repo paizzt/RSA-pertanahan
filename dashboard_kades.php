@@ -316,7 +316,7 @@ $resultPending = $conn->query($queryPending);
                 document.getElementById('template_skkt').style.display = 'none';
                 document.getElementById('template_skts').style.display = 'block';
                 document.getElementById('modalJenisSurat').innerText = "SURAT KETERANGAN TIDAK SENGKETA";
-                document.getElementById('modalNomorSurat').innerText = "Nomor : " + data.nomor_surat + "/SKTS/DP/VII/2026";
+                document.getElementById('modalNomorSurat').innerText = "Nomor : " + data.nomor_surat;
                 
                 document.getElementById('modalNama2').innerText = data.nama_pemilik;
                 document.getElementById('modalTglLahir2').innerText = fullTglLahir;
@@ -336,7 +336,7 @@ $resultPending = $conn->query($queryPending);
                 document.getElementById('template_skkt').style.display = 'block';
                 document.getElementById('template_skts').style.display = 'none';
                 document.getElementById('modalJenisSurat').innerText = "SURAT KETERANGAN KEPEMILIKAN TANAH";
-                document.getElementById('modalNomorSurat').innerText = "Nomor : " + data.nomor_surat + "/SKKT/DP/VII/2026";
+                document.getElementById('modalNomorSurat').innerText = "Nomor : " + data.nomor_surat;
                 
                 document.getElementById('modalNama').innerText = data.nama_pemilik;
                 document.getElementById('modalTglLahir').innerText = fullTglLahir;
