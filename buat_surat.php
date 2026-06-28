@@ -199,72 +199,72 @@
                 <h6 class="fw-bold text-success mt-4 mb-3 border-bottom pb-2">Data Identitas</h6>
                 <div class="mb-3">
                     <label class="form-label">Nama Lengkap</label>
-                    <input type="text" class="form-control" id="in_nama" placeholder="" oninput="updatePreview()" required>
+                    <input type="text" class="form-control" id="in_nama" data-preview="Nama Lengkap" oninput="updatePreview()" required>
                 </div>
                 <div class="row mb-3">
                     <div class="col-md-6">
                         <label class="form-label">Tempat Lahir</label>
-                        <input type="text" class="form-control" id="in_tempat_lahir" placeholder="Makassar" oninput="updatePreview()" required>
+                        <input type="text" class="form-control" id="in_tempat_lahir" data-preview="Tempat" oninput="updatePreview()" required>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label">Tanggal Lahir</label>
-                        <input type="text" class="form-control" id="in_tgl_lahir" placeholder="29 Desember 1974" oninput="updatePreview()" required>
+                        <input type="date" class="form-control" id="in_tgl_lahir" data-preview="Tgl Lahir" oninput="updatePreview()" required>
                     </div>
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Pekerjaan</label>
-                    <input type="text" class="form-control" id="in_pekerjaan" placeholder="Buruh Harian Lepas" oninput="updatePreview()" required>
+                    <input type="text" class="form-control" id="in_pekerjaan" data-preview="Pekerjaan" oninput="updatePreview()" required>
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Alamat Lengkap</label>
-                    <textarea class="form-control" id="in_alamat" rows="2" placeholder="Jl Sermani No 3..." oninput="updatePreview()" required></textarea>
+                    <textarea class="form-control" id="in_alamat" rows="2" data-preview="Alamat Lengkap" oninput="updatePreview()" required></textarea>
                 </div>
 
                 <h6 class="fw-bold text-success mt-4 mb-3 border-bottom pb-2">Detail Objek Tanah</h6>
                 <div class="row mb-3">
                     <div class="col-md-6">
                         <label class="form-label">Rincik Persil No.</label>
-                        <input type="text" class="form-control" id="in_persil" placeholder="145 DII" oninput="updatePreview()" required>
+                        <input type="text" class="form-control" id="in_persil" data-preview="Persil" oninput="updatePreview()" required>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label">Kohir Nomor</label>
-                        <input type="text" class="form-control" id="in_kohir" placeholder="1046 CI" oninput="updatePreview()" required>
+                        <input type="text" class="form-control" id="in_kohir" data-preview="Kohir" oninput="updatePreview()" required>
                     </div>
                 </div>
                 <div class="row mb-3">
                     <div class="col-md-6">
                         <label class="form-label">Luas Tanah (M2)</label>
-                        <input type="text" class="form-control" id="in_luas" placeholder="1.624" oninput="updatePreview()" required>
+                        <input type="text" class="form-control" id="in_luas" data-preview="Luas" oninput="updatePreview()" required>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label">NOP</label>
-                        <input type="text" class="form-control" id="in_nop" placeholder="73.06.050..." oninput="updatePreview()" required>
+                        <input type="text" class="form-control" id="in_nop" data-preview="NOP" oninput="updatePreview()" required>
                     </div>
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Tercatat Atas Nama</label>
-                    <input type="text" class="form-control" id="in_pembeli" placeholder="Nama Pemilik" oninput="updatePreview()" required>
+                    <input type="text" class="form-control" id="in_pembeli" data-preview="Nama Pemilik" oninput="updatePreview()" required>
                 </div>
 
                 <h6 class="fw-bold text-success mt-4 mb-3 border-bottom pb-2">Batas-Batas Tanah</h6>
                 <div class="row mb-3">
                     <div class="col-md-6">
                         <label class="form-label">Sebelah Utara</label>
-                        <input type="text" class="form-control" id="in_utara" placeholder="Jalan" oninput="updatePreview()" required>
+                        <input type="text" class="form-control" id="in_utara" data-preview="Utara" oninput="updatePreview()" required>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label">Sebelah Timur</label>
-                        <input type="text" class="form-control" id="in_timur" placeholder="Jalan" oninput="updatePreview()" required>
+                        <input type="text" class="form-control" id="in_timur" data-preview="Timur" oninput="updatePreview()" required>
                     </div>
                 </div>
                 <div class="row mb-3">
                     <div class="col-md-6">
                         <label class="form-label">Sebelah Selatan</label>
-                        <input type="text" class="form-control" id="in_selatan" placeholder="Tanah Milik Dg Ratu" oninput="updatePreview()" required>
+                        <input type="text" class="form-control" id="in_selatan" data-preview="Selatan" oninput="updatePreview()" required>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label">Sebelah Barat</label>
-                        <input type="text" class="form-control" id="in_barat" placeholder="Jalan" oninput="updatePreview()" required>
+                        <input type="text" class="form-control" id="in_barat" data-preview="Barat" oninput="updatePreview()" required>
                     </div>
                 </div>
 
@@ -441,7 +441,7 @@
                     value = `${dateArr[2]}-${dateArr[1]}-${dateArr[0]}`; 
                 }
 
-                let displayValue = value.trim() === '' ? `[${inputElement.placeholder || 'Kosong'}]` : value;
+                let displayValue = value.trim() === '' ? `[${inputElement.getAttribute('data-preview') || 'Kosong'}]` : value;
                 let isFilled = value.trim() !== '';
 
                 if (Array.isArray(outputId)) {
