@@ -158,7 +158,33 @@
                         </div>
                         <div class="mb-2">
                             <label class="form-label">Nomor Surat</label>
-                            <input type="text" class="form-control" id="in_nomor" placeholder="Misal: 015/SKKT/DP/VII/2026" oninput="updatePreview()" required>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="in_nomor" placeholder="015" oninput="updatePreview()" required>
+                                <span class="input-group-text bg-white" id="teks_suffix_form">/SKKT/DP/VI/2026</span>
+                            </div>
+                        </div>
+                        <div class="row g-2 mb-2">
+                            <div class="col-7">
+                                <label class="form-label text-muted small">Bulan Nomor Surat</label>
+                                <select class="form-select" id="in_bulan_surat" onchange="updatePreview()">
+                                    <option value="I">I - Januari</option>
+                                    <option value="II">II - Februari</option>
+                                    <option value="III">III - Maret</option>
+                                    <option value="IV">IV - April</option>
+                                    <option value="V">V - Mei</option>
+                                    <option value="VI" selected>VI - Juni</option>
+                                    <option value="VII">VII - Juli</option>
+                                    <option value="VIII">VIII - Agustus</option>
+                                    <option value="IX">IX - September</option>
+                                    <option value="X">X - Oktober</option>
+                                    <option value="XI">XI - November</option>
+                                    <option value="XII">XII - Desember</option>
+                                </select>
+                            </div>
+                            <div class="col-5">
+                                <label class="form-label text-muted small">Tahun</label>
+                                <input type="text" class="form-control" id="in_tahun_surat" value="<?= date('Y') ?>" oninput="updatePreview()" required>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -259,7 +285,7 @@
                 <div class="judul-surat" id="out_jenis_surat">SURAT KETERANGAN KEPEMILIKAN TANAH</div>
                 
                 <div class="nomor-surat">
-                    Nomor : <span id="out_nomor" class="empty-placeholder">[Nomor]</span>
+                    Nomor : <span id="out_nomor" class="empty-placeholder">[Nomor]</span><span id="teks_suffix_preview">/SKKT/DP/VI/2026</span>
                 </div>
 
                 <div id="template_skkt">
@@ -366,7 +392,16 @@
                 if (document.getElementById('template_skts')) document.getElementById('template_skts').style.display = 'none';
             }
 
-
+            let kodeSurat = jenisSurat.includes("TIDAK SENGKETA") ? "SKTS" : "SKKT";
+            let bulanRomawi = document.getElementById('in_bulan_surat') ? document.getElementById('in_bulan_surat').value : 'VI';
+            let tahunSurat = document.getElementById('in_tahun_surat') ? document.getElementById('in_tahun_surat').value : '2026';
+            
+            let defaultSuffix = `/${kodeSurat}/DP/${bulanRomawi}/${tahunSurat}`;
+            
+            let suffixFormEl = document.getElementById('teks_suffix_form');
+            if (suffixFormEl) suffixFormEl.innerText = defaultSuffix;
+            let suffixPreviewEl = document.getElementById('teks_suffix_preview');
+            if (suffixPreviewEl) suffixPreviewEl.innerText = defaultSuffix;
 
             const mapping = {
                 'in_jenis_surat': 'out_jenis_surat',
@@ -438,7 +473,9 @@
                     
                     Swal.fire({ title: 'Menyimpan Dokumen...', allowEscapeKey: false, didOpen: () => { Swal.showLoading(); } });
 
-                    let nomorLengkap = document.getElementById('in_nomor').value;
+                    let angkaNomor = document.getElementById('in_nomor').value;
+                    let teksSuffix = document.getElementById('teks_suffix_form').innerText;
+                    let nomorLengkap = angkaNomor + teksSuffix;
 
                     let formData = new FormData();
                     formData.append('jenis_surat', document.getElementById('in_jenis_surat').value);
